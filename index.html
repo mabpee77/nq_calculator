@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>NAS100 CFD Calculator</title>
+  <style>
+    body {
+      background-color: #000000;
+      color: #ffffff;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      position: relative;
+    }
+
+    /* LEFT LOGO – CENTERED VERTICALLY */
+    #left-logo {
+      position: absolute;
+      left: 40px;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 180px;   /* tamaño perfecto: mitad del contenedor */
+    }
+
+    /* FLOATING CONTAINER */
+    .container {
+      text-align: center;
+      background-color: #111111;
+      padding: 35px 50px;
+      border-radius: 15px;
+      width: 380px;
+      box-shadow: 0 0 45px red;  /* LUZ ROJA */
+    }
+
+    label {
+      display: inline-block;
+      width: 180px;
+      text-align: right;
+      margin-right: 10px;
+    }
+
+    input {
+      width: 120px;
+      padding: 5px;
+      margin-bottom: 15px;
+      border-radius: 5px;
+      border: none;
+      text-align: center;
+    }
+
+    button {
+      padding: 10px 25px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+      background-color: #A93226;
+      color: white;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #922B21;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #E74C3C;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LEFT LOGO -->
+  <img id="left-logo" src="nasdaq-logo.jpeg" alt="NASDAQ Logo">
+
+  <!-- CALCULATOR -->
+  <div class="container">
+    <h2>NAS100 CFD Calculator</h2>
+
+    <label>Account Balance (USD):</label>
+    <input type="number" id="balance" value="5000"><br>
+
+    <label>Risk %:</label>
+    <input type="number" id="risk" value="1"><br>
+
+    <label>Stop Loss (points):</label>
+    <input type="number" id="sl" value="50"><br>
+
+    <label>Value per point (USD):</label>
+    <input type="number" id="pipvalue" value="1"><br>
+
+    <button onclick="calculate()">Calculate Position Size</button>
+
+    <h3 id="result">Position Size:</h3>
+  </div>
+
+  <script>
+    function calculate() {
+      let balance = parseFloat(document.getElementById("balance").value);
+      let risk = parseFloat(document.getElementById("risk").value) / 100;
+      let sl = parseFloat(document.getElementById("sl").value);
+      let pointValue = parseFloat(document.getElementById("pipvalue").value);
+
+      if (balance <= 0 || risk <= 0 || sl <= 0 || pointValue <= 0) {
+        document.getElementById("result").innerText = "Please enter valid values.";
+        return;
+      }
+
+      let positionSize = (balance * risk) / (sl * pointValue);
+      positionSize = Math.round(positionSize * 100) / 100;
+
+      document.getElementById("result").innerText =
+        "Position Size: " + positionSize + " contracts";
+    }
+  </script>
+
+</body>
+</html>
